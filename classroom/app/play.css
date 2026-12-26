@@ -1,0 +1,153 @@
+/* Lesson Arcade — game stage. Sized for a classroom projector; also inlined
+   into exported single-file games, so it depends on nothing else. */
+
+.cg-stage {
+  --ink: #1d2a24;
+  --paper: #f5f7f2;
+  --line: #d9ded6;
+  --ok: #157a3c;
+  --no: #b42318;
+  --game: #3354d1;
+  --game-soft: #e6ebfb;
+  --c0: #3354d1; --c1: #c8336e; --c2: #11897a; --c3: #b07d00;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 clamp(17px, 1.25vw + 8px, 22px) / 1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+.cg-quiz-race { --game: #3354d1; --game-soft: #e6ebfb; }
+.cg-myth-or-fact { --game: #c8336e; --game-soft: #fae6ee; }
+.cg-match-up { --game: #11897a; --game-soft: #e0f3f0; }
+.cg-sequence { --game: #8a6400; --game-soft: #fdf1cf; }
+
+.cg-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .8rem clamp(1rem, 3vw, 2.5rem);
+  background: var(--game); color: #fff;
+}
+.cg-title { display: flex; flex-direction: column; line-height: 1.2; }
+.cg-title b { font: 700 1.15em/1.1 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -.01em; }
+.cg-title span { opacity: .85; font-size: .8em; }
+.cg-meta { display: flex; align-items: center; gap: 1.2rem; font-size: .9em; font-variant-numeric: tabular-nums; }
+.cg-score { font-weight: 700; }
+.cg-quit {
+  font: inherit; font-size: .85em; color: #fff; background: transparent;
+  border: 1.5px solid rgba(255,255,255,.7); border-radius: 8px; padding: .3rem .8rem; cursor: pointer;
+}
+.cg-quit:hover { background: rgba(255,255,255,.15); }
+
+.cg-body { flex: 1; width: min(1100px, 100%); margin: 0 auto; padding: clamp(1rem, 3vw, 2.5rem); box-sizing: border-box; }
+.cg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.cg-stage button { font: inherit; color: inherit; cursor: pointer; }
+.cg-stage button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.cg-stage button:disabled { cursor: default; }
+.cg-stage kbd {
+  display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; margin-right: .7em;
+  font: 700 .75em/1 "Segoe UI", system-ui, sans-serif; border-radius: 6px;
+  background: rgba(255,255,255,.25); border: 1px solid currentColor;
+}
+
+.cg-q { font: 700 clamp(1.4em, 2.2vw + .6em, 2.1em)/1.2 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -.015em; margin: .6em 0 .9em; max-width: 32ch; text-wrap: balance; }
+.cg-hint { margin: 0 0 1rem; opacity: .75; }
+
+.cg-primary {
+  background: var(--ink); color: #fff !important; border: 0; border-radius: 10px;
+  padding: .7rem 1.4rem; font-weight: 700 !important;
+}
+.cg-primary:hover { filter: brightness(1.25); }
+.cg-actions { margin-top: 1.4rem; display: flex; gap: .8rem; }
+
+.cg-feedback { min-height: 5.5rem; margin-top: 1.2rem; }
+.cg-feedback p { margin: 0 0 .9rem; max-width: 70ch; }
+.cg-ok b { color: var(--ok); }
+.cg-no b { color: var(--no); }
+
+/* Quiz Race */
+.cg-timer { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
+.cg-timer i { display: block; height: 100%; background: var(--game); transform-origin: left; transition: transform .1s linear; }
+.cg-choices { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.cg-choice {
+  display: flex; align-items: center; text-align: left; min-height: 4.2rem;
+  padding: .8rem 1.1rem; border: 0; border-radius: 12px; color: #fff !important; font-weight: 600 !important;
+}
+.cg-c0 { background: var(--c0); } .cg-c1 { background: var(--c1); } .cg-c2 { background: var(--c2); } .cg-c3 { background: var(--c3); }
+.cg-choice:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+.cg-choice:disabled { opacity: .35; }
+.cg-choice.is-right { opacity: 1; box-shadow: 0 0 0 4px var(--paper), 0 0 0 8px var(--ok); }
+.cg-choice.is-wrong { opacity: .8; text-decoration: line-through; }
+
+/* Myth or Fact */
+.cg-card {
+  margin: 1.5rem 0; padding: 2rem 2.2rem; border-radius: 18px; background: #fff;
+  border: 2px solid var(--line); border-left: 12px solid var(--game);
+  font: 600 clamp(1.3em, 1.8vw + .6em, 1.9em)/1.3 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  max-width: 36ch; text-wrap: pretty;
+}
+.cg-card.is-fact { border-left-color: var(--ok); }
+.cg-card.is-myth { border-left-color: var(--no); }
+.cg-mf-row { display: flex; gap: 1rem; }
+.cg-mf {
+  flex: 0 1 14rem; display: flex; align-items: center; justify-content: center; padding: 1rem;
+  border-radius: 12px; border: 2.5px solid var(--ink); background: #fff; font-weight: 700 !important; font-size: 1.15em !important;
+}
+.cg-mf kbd { background: transparent; }
+.cg-mf:hover:not(:disabled) { background: var(--game-soft); }
+.cg-mf:disabled { opacity: .45; }
+.cg-mf.is-right { opacity: 1; background: var(--ok); border-color: var(--ok); color: #fff !important; }
+.cg-mf.is-wrong { opacity: 1; background: var(--no); border-color: var(--no); color: #fff !important; }
+
+/* Match-up */
+.cg-match { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.2rem; }
+.cg-col { display: flex; flex-direction: column; gap: .7rem; }
+.cg-tile {
+  text-align: left; padding: .8rem 1rem; border-radius: 12px; background: #fff;
+  border: 2px solid var(--line); line-height: 1.3;
+}
+.cg-term { font-weight: 700 !important; }
+.cg-def { font-size: .9em !important; }
+.cg-tile:hover:not(:disabled) { border-color: var(--game); }
+.cg-term[aria-pressed="true"] { background: var(--game); border-color: var(--game); color: #fff !important; }
+.cg-tile.is-done { background: var(--game-soft); border-color: transparent; color: var(--ink) !important; }
+.cg-term.is-done::before { content: "✓ "; color: var(--game); }
+.cg-tile.is-wrong { border-color: var(--no); animation: cg-shake .35s; }
+@keyframes cg-shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* Sequence */
+.cg-seq { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .6rem; max-width: 900px; }
+.cg-step {
+  display: grid; grid-template-columns: 2.4rem 1fr auto; align-items: center; gap: .8rem;
+  padding: .65rem .8rem; background: #fff; border: 2px solid var(--line); border-radius: 12px; cursor: grab;
+}
+.cg-step.is-drag { opacity: .4; }
+.cg-step.is-over { border-color: var(--game); }
+.cg-step-n { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--game-soft); color: var(--game); font-weight: 800; }
+.cg-step-btns { display: flex; gap: .3rem; }
+.cg-move { width: 2.4rem; height: 2.4rem; border-radius: 8px; border: 1.5px solid var(--line); background: var(--paper); }
+.cg-move:disabled { opacity: .3; }
+.cg-step.is-right { border-color: var(--ok); }
+.cg-step.is-right .cg-step-n { background: var(--ok); color: #fff; }
+.cg-step.is-wrong { border-color: var(--no); }
+
+/* Results */
+.cg-results { max-width: 760px; }
+.cg-verdict { margin: .5rem 0 0; font-weight: 700; color: var(--game); font-size: 1.1em; }
+.cg-big { margin: .2rem 0; font: 400 1.4em/1.2 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; }
+.cg-big b { font-size: 2.2em; font-weight: 800; letter-spacing: -.02em; margin-right: .2em; }
+.cg-points { margin: 0 0 1.4rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cg-reteach { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 1rem 1.4rem; }
+.cg-reteach h3 { margin: 0 0 .5rem; font-size: 1em; }
+.cg-reteach ul { margin: 0; padding-left: 1.1rem; }
+.cg-reteach li { margin: .45rem 0; }
+.cg-reteach li span { display: block; font-size: .85em; opacity: .8; }
+.cg-allright { font-weight: 600; color: var(--ok); }
+
+@media (max-width: 720px) {
+  .cg-choices, .cg-match { grid-template-columns: 1fr; }
+  .cg-meta { gap: .6rem; font-size: .8em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cg-stage *, .cg-stage *::before { animation: none !important; transition: none !important; }
+}

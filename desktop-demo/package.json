@@ -1,0 +1,28 @@
+{
+  "name": "svlynna-lesson-arcade-demo",
+  "productName": "svlynna Lesson Arcade Demo",
+  "version": "1.0.0",
+  "description": "Desktop demo: turn a lesson into classroom games, by svlynna. Built on Game-Anything.",
+  "main": "main.js",
+  "author": "svlynna",
+  "license": "MIT",
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "start": "npm run sync && electron .",
+    "dist": "npm run sync && electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.svlynna.lessonarcade.demo",
+    "files": ["main.js", "preload.js", "renderer/**/*", "assets/**/*", "package.json"],
+    "win": { "target": "portable", "icon": "assets/icon.png" },
+    "portable": { "artifactName": "svlynna-Lesson-Arcade-Demo-${version}.exe" },
+    "directories": { "output": "dist" }
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

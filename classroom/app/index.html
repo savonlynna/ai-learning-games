@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- unsafe-inline is for the exported-game preview (srcdoc inherits this policy); the app itself only sets text, never HTML from lessons. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Lesson Arcade by svlynna</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#lesson" aria-label="Lesson Arcade home">
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span><b>Lesson Arcade</b><small>by svlynna</small></span>
+  </a>
+  <nav class="steps" aria-label="Steps">
+    <a href="#lesson" data-step="lesson"><span>1</span>Lesson</a>
+    <a href="#review" data-step="review"><span>2</span>Review</a>
+    <a href="#play" data-step="play"><span>3</span>Play</a>
+    <a href="#share" data-step="share"><span>4</span>Share</a>
+  </nav>
+  <div class="top-right">
+    <a href="#sims" data-step="sims" class="sims-link">Simulations</a>
+    <button id="mode" class="pill" type="button" aria-haspopup="dialog"></button>
+  </div>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<div id="overlay" hidden>
+  <div id="stage"></div>
+</div>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <form method="dialog">
+    <h2 id="settings-title">How games are made</h2>
+    <fieldset>
+      <legend>Mode</legend>
+      <label><input type="radio" name="mode" value="demo"> <b>Demo</b>: offline text rules pull key words, facts and steps out of the lesson. Free, no account.</label>
+      <label id="live-label"><input type="radio" name="mode" value="live"> <b>Live</b>: Claude reads the lesson and writes the questions and real student misconceptions.</label>
+    </fieldset>
+    <fieldset id="key-box" hidden>
+      <legend>Anthropic API key</legend>
+      <p class="muted">Stored encrypted on this computer. Only the lesson text is sent to Claude.</p>
+      <div class="row"><input id="key" type="password" placeholder="sk-ant-..." autocomplete="off" aria-label="API key"><button id="key-save" type="button" class="btn">Save key</button><button id="key-clear" type="button" class="btn ghost">Remove</button></div>
+      <p id="key-status" class="muted" aria-live="polite"></p>
+    </fieldset>
+    <p id="server-note" class="muted" hidden></p>
+    <p class="muted credit">Built by <b>svlynna</b> on <a href="https://github.com/HKUDS/Game-Anything" target="_blank" rel="noopener">Game-Anything</a> (MIT).</p>
+    <div class="row end"><button class="btn" value="close">Done</button></div>
+  </form>
+</dialog>
+
+<script src="games.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

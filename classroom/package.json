@@ -1,0 +1,17 @@
+{
+  "name": "svlynna-lesson-arcade",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turn a lesson into classroom games with AI. Built on Game-Anything by svlynna.",
+  "type": "module",
+  "license": "MIT",
+  "author": "svlynna",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "engines": { "node": ">=20.10.0" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  }
+}

@@ -1,0 +1,85 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  scope:
+    runs-on: ubuntu-24.04
+    outputs:
+      docs: ${{ steps.diff.outputs.docs }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: ${{ github.event_name == 'push' && '0' || '2' }}
+          persist-credentials: false
+      - id: diff
+        env:
+          BASE: ${{ github.event_name == 'push' && github.event.before || 'HEAD^1' }}
+        run: |
+          git diff --name-only --no-renames -z "$BASE" HEAD > "$RUNNER_TEMP/paths"
+          docs=true
+          while IFS= read -r -d '' file; do
+            case "$file" in
+              README.md|README_zh.md|README_tr.md|README_ko.md|README_pt-BR.md|CONTRIBUTING.md|CHANGELOG.md|SECURITY.md) ;;
+              *) docs=false; break ;;
+            esac
+          done < "$RUNNER_TEMP/paths"
+          echo "docs=$docs" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v5
+        if: steps.diff.outputs.docs == 'true'
+        with:
+          node-version-file: package.json
+      - name: Check public documentation and packed links
+        if: steps.diff.outputs.docs == 'true'
+        run: |
+          npm ci
+          node scripts/sync-readme-links.mjs --check
+          node --test scripts/sync-readme-links.test.mjs harness/cli/test/{docs-workflow,sync-hosts,package-links}.test.mjs
+  test:
+    needs: scope
+    if: needs.scope.outputs.docs != 'true'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    env:
+      GA_TEST_CONCURRENCY: 2
+      GA_TEST_SHARD_COUNT: ${{ strategy.job-total }}
+      GA_TEST_SHARD_INDEX: ${{ strategy.job-index }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: package.json
+          cache: npm
+          cache-dependency-path: npm-shrinkwrap.json
+      - run: npm ci
+      - run: bash .github/install-chromium.sh
+      # Every shard needs the Python audio meter (numpy); only the first runs pytest.
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -e "harness/py[dev]" -e "harness/agent-api/python[multiagent,verifiers]"
+      - if: strategy.job-index == 0
+        run: bash .github/install-chromium.sh python
+      - if: strategy.job-index == 0
+        run: python -m pytest harness/py/tests harness/agent-api/python eval/tests
+      - if: strategy.job-index == 0
+        run: node scripts/test-run.mjs --check-shards="$GA_TEST_SHARD_COUNT"
+      - if: strategy.job-index == 0
+        run: node scripts/sync-readme-links.mjs --check
+      - run: npm test -- "--shard=$((GA_TEST_SHARD_INDEX + 1))/$GA_TEST_SHARD_COUNT"
