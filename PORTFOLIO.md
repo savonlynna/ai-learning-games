@@ -25,8 +25,8 @@ AI in Education · AI App Development · Desktop Application · Software Develop
 | 5 | `screenshots/10-share.png` | Share as a one-file game, worksheet, CSV or flashcards |
 
 **Links**
-- Code: https://github.com/savonlynna/svlynna_ai-learning-games
-- Windows demo: https://github.com/savonlynna/svlynna_ai-learning-games/releases/latest
+- Code: https://github.com/savonlynna/ai-learning-games
+- Windows demo: https://github.com/savonlynna/ai-learning-games/releases/latest
 
 ## Case study
 
@@ -133,7 +133,7 @@ additions, also under MIT.
 > I built Lesson Arcade, which turns any lesson into four classroom games, a
 > worksheet with an answer key and Quizlet or Anki flashcards. The teacher
 > reviews every question before it reaches the board. Try the offline Windows demo, with no account or key needed:
-> https://github.com/savonlynna/svlynna_ai-learning-games/releases/latest
-> (code: https://github.com/savonlynna/svlynna_ai-learning-games). I can build
+> https://github.com/savonlynna/ai-learning-games/releases/latest
+> (code: https://github.com/savonlynna/ai-learning-games). I can build
 > the same kind of AI-generated practice into your school's or product's
 > content.
