@@ -178,7 +178,3 @@ MIT licence. Game-Anything © 2026 Game-Anything contributors; Lesson Arcade
 additions © 2026 svlynna. Bundled third-party components keep their own terms,
 listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The sample lessons
 were written for this demo.
-
-Built by **svlynna**. Want lesson games, quizzes or an AI tutor for your
-school or EdTech product?
-[Hire me on Upwork](https://www.upwork.com/freelancers/svlynna).
