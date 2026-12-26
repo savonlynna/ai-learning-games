@@ -3,13 +3,10 @@
 A portfolio build by svlynna. It is a working demo, not client work: the three
 sample lessons were written for the demo.
 
-## Upwork portfolio entry (ready to paste)
+## Portfolio entry (ready to paste)
 
 **Project title**
 AI lesson-to-game generator for teachers: quizzes, worksheets, exports
-
-**Your role**
-Solo developer: AI generation design, game UI, exports, web server, desktop app
 
 **Project description**
 I built a tool that turns any lesson into four classroom games: Quiz Race, Myth or Fact, Match-up and Sequence. The teacher reviews and edits every question before it goes on the board. After each round it lists what the class got wrong, so the teacher knows what to reteach. It also exports a printable worksheet with an answer key, Quizlet and Anki flashcards, and a single offline HTML game. It runs as a Windows app or a web server; this is a portfolio demo with sample lessons.
